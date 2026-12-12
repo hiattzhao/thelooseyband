@@ -15,5 +15,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Console easter egg
-    console.log("%cLOOSEY NYC PUNK", "color: #ff0055; font-size: 24px; font-weight: bold; background: black; padding: 10px;");
+    console.log("%cLOOSEY NYC", "color: #ff0055; font-size: 24px; font-weight: bold; background: black; padding: 10px;");
 });
