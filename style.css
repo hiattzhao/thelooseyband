@@ -70,8 +70,16 @@ header {
     justify-content: center;
 }
 
-.hero-image {
+.hero-artwork {
+    position: relative;
+    width: 100%;
     max-width: 500px;
+    margin: 0 auto;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hero-image {
+    display: block;
     width: 100%;
     height: auto;
     border: 5px solid white;
@@ -79,9 +87,33 @@ header {
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.hero-image:hover {
+.hero-artwork:hover,
+.hero-artwork:focus-within {
     transform: translate(-10px, -10px) rotate(-3deg);
+}
+
+.hero-artwork:hover .hero-image,
+.hero-artwork:focus-within .hero-image {
     box-shadow: 25px 25px 0 var(--accent-color);
+}
+
+.hero-hover-image {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--bg-color);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.hero-artwork:hover .hero-hover-image,
+.hero-artwork:focus-within .hero-hover-image {
+    opacity: 1;
+    visibility: visible;
 }
 
 .links-section {
@@ -190,8 +222,11 @@ footer {
         padding: 15px;
     }
 
+    .hero-artwork {
+        width: 90%;
+    }
+
     .hero-image {
-        max-width: 90%;
         box-shadow: 10px 10px 0 var(--accent-color);
     }
 }
